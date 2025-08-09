@@ -1,0 +1,552 @@
+.container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content {
+    max-width: 800px;
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    padding: 32px;
+    text-align: center;
+    position: relative;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+}
+
+.headerContent {
+    position: relative;
+    z-index: 1;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.bookingId {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 16px;
+    display: inline-block;
+}
+
+.body {
+    padding: 32px;
+}
+
+.section {
+    margin-bottom: 32px;
+}
+
+.sectionTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sectionIcon {
+    width: 20px;
+    height: 20px;
+    color: #4f46e5;
+}
+
+.movieInfo {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.movieDetails {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.detailItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.detailLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.detailValue {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.movieTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 16px;
+}
+
+.seatsContainer {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.seatsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.seatCard {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.seatCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.seatCard.vip {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+.seatCard.standard {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+}
+
+.seatNumber {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.seatPrice {
+    font-size: 14px;
+    font-weight: 600;
+    color: #059669;
+}
+
+.seatCard.vip .seatPrice {
+    color: #d97706;
+}
+
+.totalSection {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #10b981;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.totalLabel {
+    font-size: 16px;
+    color: #065f46;
+    margin-bottom: 8px;
+}
+
+.totalAmount {
+    font-size: 32px;
+    font-weight: 800;
+    color: #059669;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.customerInfo {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.customerGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.customerItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.customerLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.customerValue {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    min-width: 140px;
+    justify-content: center;
+}
+
+.confirmButton {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.confirmButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.confirmButton:active {
+    transform: translateY(0);
+}
+
+.cancelButton {
+    background: white;
+    color: #64748b;
+    border: 2px solid #e2e8f0;
+}
+
+.cancelButton:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.loadingButton {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.loadingButton:hover {
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 24px 20px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .body {
+        padding: 24px 20px;
+    }
+
+    .movieDetails {
+        grid-template-columns: 1fr;
+    }
+
+    .seatsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .customerGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actionButton {
+        width: 100%;
+    }
+
+    .totalAmount {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .seatsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .totalAmount {
+        font-size: 24px;
+    }
+}
+
+.bookingSummary {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.summaryHeader {
+    margin-bottom: 24px;
+}
+
+.summaryTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #262626;
+    margin-bottom: 8px;
+}
+
+.movieInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.movieTitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: #595959;
+}
+
+.movieDetails {
+    font-size: 14px;
+    color: #8c8c8c;
+}
+
+.selectedSeatsSection {
+    margin-bottom: 24px;
+}
+
+.sectionTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #262626;
+    margin-bottom: 12px;
+}
+
+.selectedSeatsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.selectedSeatTag {
+    background: #e6f7ff;
+    color: #1890ff;
+    border: 1px solid #91d5ff;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.seatTypeIndicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.standardIndicator {
+    background: #1890ff;
+}
+
+.vipIndicator {
+    background: #ff7a00;
+}
+
+.premiumIndicator {
+    background: #52c41a;
+}
+
+.emptyState {
+    text-align: center;
+    color: #8c8c8c;
+    font-style: italic;
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.priceBreakdown {
+    margin-bottom: 24px;
+}
+
+.priceItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.priceItem:last-child {
+    border-bottom: none;
+    padding-top: 12px;
+    margin-top: 8px;
+    border-top: 2px solid #f0f0f0;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.priceLabel {
+    color: #595959;
+}
+
+.priceValue {
+    color: #262626;
+    font-weight: 500;
+}
+
+.bookingActions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bookButton {
+    width: 100%;
+    height: 48px;
+    background: #1890ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bookButton:hover:not(:disabled) {
+    background: #40a9ff;
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+}
+
+.bookButton:disabled {
+    background: #f5f5f5;
+    color: #bfbfbf;
+    cursor: not-allowed;
+}
+
+.clearButton {
+    width: 100%;
+    height: 40px;
+    background: transparent;
+    color: #8c8c8c;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.clearButton:hover {
+    color: #595959;
+    border-color: #595959;
+}
+
+.error {
+    background: #fff2f0;
+    border: 1px solid #ffccc7;
+    color: #ff4d4f;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+    .bookingSummary {
+        padding: 16px;
+    }
+
+    .summaryTitle {
+        font-size: 18px;
+    }
+
+    .selectedSeatsList {
+        gap: 6px;
+    }
+
+    .selectedSeatTag {
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+}

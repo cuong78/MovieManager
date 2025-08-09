@@ -1,0 +1,349 @@
+.bookingHistory {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 24px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.pageTitle {
+  color: #2c3e50;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.pageSubtitle {
+  font-size: 16px;
+  color: #7f8c8d;
+}
+
+.filterCard {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: none;
+}
+
+.bookingList {
+  margin-bottom: 32px;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.emptyState {
+  padding: 60px 20px;
+}
+
+.bookingCards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bookingCard {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: none;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.bookingCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.moviePoster {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.moviePoster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ratingBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.bookingInfo {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.movieTitle {
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+.price {
+  color: #85da69;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+.bookingMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5a6c7d;
+  font-size: 14px;
+}
+
+.metaItem .anticon {
+  color: #3498db;
+}
+
+.seatInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2c3e50;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.seatInfo .anticon {
+  color: #e74c3c;
+}
+
+.bookingDetails {
+  margin-top: auto;
+}
+
+.bookingActions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 100%;
+  text-align: right;
+}
+
+.statusSection {
+  margin-bottom: 12px;
+}
+
+.statusTag {
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 16px;
+}
+
+.priceSection {
+  margin-bottom: 16px;
+}
+
+.totalPrice {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: #e74c3c;
+  margin-bottom: 4px;
+}
+
+.seatCount {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.actionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.viewBtn {
+  background: #3498db;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.viewBtn:hover {
+  background: #2980b9;
+}
+
+.downloadBtn {
+  border: 1px solid #27ae60;
+  color: #27ae60;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.downloadBtn:hover {
+  background: #27ae60;
+  color: white;
+}
+
+.detailModal .ant-modal-header {
+  border-bottom: 1px solid #e8eaed;
+  padding: 20px 24px;
+}
+
+.detailModal .ant-modal-body {
+  padding: 24px;
+}
+
+.modalContent {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.modalPoster {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.movieDetails {
+  width: 100%;
+}
+
+.detailSection h5 {
+  color: #2c3e50;
+  margin-bottom: 12px;
+}
+
+.seatDetails {
+  text-align: center;
+}
+
+.seatList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.seatTag {
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.priceBreakdown {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.priceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.priceRow:last-child {
+  margin-bottom: 0;
+}
+
+.totalRow {
+  font-size: 16px;
+  color: #e74c3c;
+  border-top: 1px solid #e8eaed;
+  padding-top: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  
+  .pageTitle {
+    font-size: 24px;
+  }
+  
+  .pageSubtitle {
+    font-size: 14px;
+  }
+  
+  .bookingCard .ant-row {
+    flex-direction: column;
+  }
+  
+  .moviePoster {
+    height: 150px;
+    margin-bottom: 16px;
+  }
+  
+  .bookingActions {
+    align-items: flex-start;
+    text-align: left;
+    margin-top: 16px;
+  }
+  
+  .actionButtons {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .actionButtons .ant-btn {
+    flex: 1;
+  }
+  
+  .filterCard .ant-row {
+    gap: 16px 0;
+  }
+  
+  .filterCard .ant-col {
+    margin-bottom: 8px;
+  }
+  
+  .detailModal {
+    margin: 0;
+    max-width: 100vw;
+  }
+  
+  .modalContent {
+    max-height: 60vh;
+  }
+  
+  .modalPoster {
+    height: 150px;
+  }
+}

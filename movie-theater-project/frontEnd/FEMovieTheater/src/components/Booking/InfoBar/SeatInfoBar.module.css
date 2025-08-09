@@ -1,0 +1,49 @@
+.ticketList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.ticketCard {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.ticketHeader {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.ticketBody {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.vip {
+    color: red;
+    font-weight: bold;
+}
+
+.normal {
+    color: black;
+}
+
+.printButton {
+    margin-top: 12px;
+    padding: 8px 16px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.printButton:hover {
+    background: #0056b3;
+}

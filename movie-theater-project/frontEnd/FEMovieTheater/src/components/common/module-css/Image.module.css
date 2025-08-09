@@ -1,0 +1,251 @@
+.swiper {
+    width: 100%;
+    height: 600px;
+    padding: 0 10%;
+    margin: 40px auto;
+    position: relative;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+
+}
+
+.swiperSlide {
+    width: 80%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.4s;
+}
+
+.swiperPagination {
+    bottom: 10px;
+    position: absolute;
+    width: 100%;
+    --swiper-theme-color: #7d7d7d
+}
+
+.banner {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.imageWrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    /* Mặt nạ làm trong suốt hai bên */
+    /*-webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 70%, transparent);*/
+    mask-image:  linear-gradient(to right, transparent, black 1%, black 80%, transparent);
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+
+.rating {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.starIcon {
+    width: 14px;
+    height: 14px;
+    fill: #fbbf24;
+    color: #fbbf24;
+}
+
+.ratingText {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .poster {
+        width: 200px;
+        height: 300px;
+    }
+}
+
+.ageRatingBadge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #ff4d4f;
+    color: white;
+    padding: 9px 8px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 4px;
+    z-index: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    opacity: 0.85;
+}
+
+.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.sidebarTitle {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #6366f1;
+}
+
+.movieList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.movieCard {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.movieCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.starIcon {
+    width: 12px;
+    height: 12px;
+    fill: #fbbf24;
+    color: #fbbf24;
+}
+
+.moviePoster {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.movieDetails {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.movieTitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2937;
+    line-height: 1.3;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.movieMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.rating,
+.releaseDate {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.starIcon {
+    width: 12px;
+    height: 12px;
+    fill: #fbbf24;
+    color: #fbbf24;
+}
+
+.calendarIcon {
+    width: 12px;
+    height: 12px;
+    color: #6366f1;
+}
+
+.genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.genreTag {
+    background: #e0e7ff;
+    color: #6366f1;
+    padding: 0.125rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    .movieList {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .movieList {
+        grid-template-columns: 1fr;
+    }
+}
+
+.timeButton {
+    background-color: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.timeButton:hover {
+    background-color: #e6f7ff;
+    border-color: #1890ff;
+    color: #1890ff;
+}
+
+.clockIcon {
+    font-size: 14px;
+}
+

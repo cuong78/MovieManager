@@ -1,0 +1,93 @@
+.profile-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* Left Panel Styles */
+.user-overview-card {
+  text-align: center;
+  height: 100%;
+}
+
+.user-avatar-container {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.user-avatar {
+  background-color: #1890ff;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  margin-bottom: 8px !important;
+}
+
+.membership-status {
+  display: block;
+  color: #faad14;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.loyalty-progress {
+  margin-bottom: 24px;
+}
+
+.spending-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.contact-info {
+  text-align: left;
+  margin-top: 16px;
+}
+
+.support-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Right Panel Styles */
+.tabbed-content-card {
+  height: 100%;
+}
+
+.tab-content {
+  padding: 16px 0;
+}
+
+/* Form Styles */
+.ant-form-item-label {
+  font-weight: bold;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 16px;
+  }
+  
+  .ant-row {
+    flex-direction: column;
+  }
+  
+  .ant-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+  
+  .user-overview-card {
+    margin-bottom: 24px;
+  }
+}

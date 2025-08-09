@@ -1,0 +1,50 @@
+.authContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    padding: 3rem 2rem;
+}
+
+.card {
+    display: flex;
+    width: 80%;
+    min-height: 70vh;
+    border-bottom-right-radius: 12px;
+    border-top-right-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.imageSection {
+    width: 50%;
+}
+
+.mainImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.logoFrame {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.logoImage {
+    width: 50%;
+}
+
+.formSection {
+    width: 50%;
+    padding: 40px 80px 40px 80px;
+}
+
+.authForm {
+    display: grid;
+    align-content: center;
+    height: 80%;
+}

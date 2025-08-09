@@ -1,0 +1,9 @@
+bắt lỗi tạo showtimeDetail
+(start time trước thời gian hiện tại ko đc trong quá khứ,  và không được quá 1 tuần )
+
+bắt add showtime( trùng phim  vào 1 room)
+
+sửa response của sai
+
+check nhiều phim cùng 1 phòng cùng 1 thời điểm
+

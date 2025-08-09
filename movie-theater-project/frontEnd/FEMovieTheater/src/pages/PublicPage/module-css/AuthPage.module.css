@@ -1,0 +1,91 @@
+.loginBackground {
+    background-image: url("https://img.freepik.com/free-vector/white-abstract-background_23-2148810113.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.signupBackground {
+    background-image: url("https://img.freepik.com/premium-psd/modern-abstract-background-psd-holographic-colors-horizontal-desktop-wallpaper-4k-panoramic_691560-49.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.forgotBackground {
+    background-image: url("https://img.freepik.com/free-photo/abstract-background-light-steel-blue-wallpaper-image_53876-102530.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.title {
+    display: flex;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    margin-bottom: 24px;
+    font-weight: bold;
+    color: #6e6e6e;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.orP {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    position: relative;
+    margin: 10px 0 20px 0;
+    color: #6e6e6e;
+}
+
+.orP::before,
+.orP::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #ccc;
+    margin: 0 12px;
+    max-width: 80%;
+}
+
+.genderOptions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+
+.recoverModal {
+    max-width: 500px;
+    width: 90% !important;
+}
+
+.recoverModal :global(.ant-modal-title) {
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    color: #575757;
+}
+
+.recoverText {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.recoverInput {
+    margin-bottom: 16px;
+    height: 40px;
+}
+
+.successText {
+    color: green;
+    font-size: 16px;
+}

@@ -1,0 +1,70 @@
+.floatBtn {
+
+}
+
+.floatBtn :global(.ant-float-btn-content) {
+    width: 100%;
+    height: 100%;
+}
+
+.floatBtn :global(.ant-float-btn) {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+.floatBtn :global(.ant-float-btn-icon) {
+    display: flex;
+    justify-content: center;
+    width: 100% !important;
+    height: 100% !important;
+    align-items: center;
+}
+
+.messengerBtn {
+    background: linear-gradient(135deg, #00B2FF 0%, #006AFF 100%) !important;
+    color: white !important;
+}
+
+.messengerIcon {
+    color: black;
+    font-size: 24px;
+    &:hover {
+        color: white;
+    }
+}
+
+.zaloBtn {
+    background: #006AFF;
+    color: white !important;
+}
+
+.zaloIcon {
+    color: black;
+    font-size: 24px;
+    &:hover {
+        color: white;
+    }
+}
+
+.submitButton {
+    padding: 12px;
+    margin-top: 30px;
+    background-color: #1d4ed8;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    border: 1px solid #1d4ed8;
+    transition: all 0.5s;
+    width: 100%;
+}
+
+.submitButton:hover {
+    background-color: transparent;
+    color: #1d4ed8;
+}
+
+
+.submitButton:disabled {
+    background-color: #93c5fd;
+}

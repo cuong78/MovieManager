@@ -1,0 +1,174 @@
+.dontHaveAccountText {
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    color: #6e6e6e;
+}
+
+.movieInfo {
+    flex: 1;
+    padding-left: 2rem;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1f2937;
+    line-height: 1.2;
+    padding-bottom: 6px;
+}
+
+.englishTitle {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+.metaIcon {
+    width: 18px;
+    height: 18px;
+    color: #6366f1;
+}
+
+.genre {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.genreTag {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.cast {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+    border-left: 4px solid #6366f1;
+}
+
+.castIcon {
+    width: 20px;
+    height: 20px;
+    color: #6366f1;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.cast div {
+    flex: 1;
+}
+
+.cast strong {
+    color: #374151;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.cast p {
+    color: #6b7280;
+    margin: 0;
+}
+
+.synopsis h3 {
+    color: #1f2937;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.synopsis p {
+    color: #4b5563;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .movieInfo {
+        padding-left: 0;
+        padding-top: 1.5rem;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .metadata {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+
+.movieTitle {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 5px;
+}
+
+.ratingBtn {
+    color: #000;
+    background: none;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 15px;
+    background-color: #ffbf44;
+    padding: 6px 6px 7px 7px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.metaContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* khoảng cách giữa các mục */
+    flex-wrap: wrap;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #333;
+}
+
+.icon {
+    color: #1890ff; /* màu icon theo Ant Design */
+    font-size: 16px;
+}
+
+.divider {
+    width: 1px;
+    height: 20px;
+    background-color: #d9d9d9;
+}
+
+.detailFont {
+    font-weight: bold;
+}

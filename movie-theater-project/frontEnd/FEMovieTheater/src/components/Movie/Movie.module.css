@@ -1,0 +1,122 @@
+
+.posterContainer {
+    flex-shrink: 0;
+}
+
+.posterWrapper {
+    position: relative;
+    border-radius: 12px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.posterWrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.buyNowButton {
+    position: absolute;
+    width: 100px;
+    bottom: 12px;
+    left: 11%;
+    background-color: rgb(243, 163, 97);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+        background-color: rgba(235, 235, 235, 0.9);
+        color: #000;
+        transition: all 0.5s;
+    }
+}
+
+.trailerButton {
+    position: absolute;
+    width: 100px;
+    bottom: 12px;
+    right: 10%;
+    transform: translateX(-10%);
+    background-color: rgb(119, 97, 243);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+        background-color: rgba(235, 235, 235, 0.9);
+        color: #000;
+        transition: all 0.5s;
+    }
+}
+
+.posterWrapper:hover .trailerButton {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.posterWrapper:hover .buyNowButton {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.poster {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    height: 100%;
+}
+
+.ageRatingBadge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #ff4d4f;
+    color: white;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+    z-index: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    opacity: 0.85;
+}
+
+.ratingBadge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: #ffaf00;
+    color: white;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+    z-index: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    opacity: 0.8;
+}
+
+.movieTitle {
+    display: flex;
+    justify-content: center;
+    padding-top: 11px;
+    color: black;
+    font-size: 17px;
+    text-align: center;
+}

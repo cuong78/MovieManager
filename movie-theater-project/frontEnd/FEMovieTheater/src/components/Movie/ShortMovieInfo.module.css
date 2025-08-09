@@ -1,0 +1,115 @@
+.movieInfo {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.movieHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.posterWrapper {
+  position: relative;
+  display: inline-block; /* giữ kích thước khớp với ảnh */
+}
+
+.moviePoster {
+  display: block;
+  width: 100px;
+  height: 150px;
+  border-radius: 8px; /* tuỳ chọn */
+}
+
+.ratingBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgba(255, 0, 0, 0.85);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+
+.movieDetails {
+  flex: 1;
+}
+
+.movieTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #262626;
+  margin-bottom: 8px;
+}
+
+.movieMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.genreTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.genreTag {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.movieDescription {
+  color: #595959;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .movieInfo {
+    padding: 16px;
+  }
+
+  .movieHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .moviePoster {
+    width: 60px;
+    height: 90px;
+  }
+
+  .movieTitle {
+    font-size: 20px;
+  }
+
+  .movieMeta {
+    gap: 12px;
+  }
+
+  .metaItem {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,88 @@
+/* styles.module.css */
+
+.layoutBackground {
+    background-color: white;
+    min-height: 102vh;
+    display: flex;
+}
+
+.mainHeader {
+    padding: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 3px solid #e1e1e1;
+    background: white;
+}
+
+.logoWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 64px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.logoHidden {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+}
+
+.logoVisible {
+    opacity: 1;
+    transform: scale(1);
+    height: 64px;
+    padding: 6px;
+    transition: all 0.5s ease;
+}
+
+/*.customMenu :global(.ant-menu-item),*/
+/*.customMenu :global(.ant-menu-submenu-title) {*/
+/*    position: relative; !* Thiết lập vị trí tương đối để chứa thanh dọc *!*/
+/*    padding-left: 24px; !* Tạo khoảng trống cho thanh dọc *!*/
+/*}*/
+
+/*.customMenu :global(.ant-menu-item)::before,*/
+/*.customMenu :global(.ant-menu-submenu-title)::before {*/
+/*    content: "";*/
+/*    position: absolute;*/
+/*    left: 12px; !* Căn chỉnh vị trí thanh dọc *!*/
+/*    top: 0; !* Căn chỉnh chiều cao *!*/
+/*    height: 40px; !* Chiều cao thanh dọc *!*/
+/*    width: 5px; !* Độ rộng thanh dọc *!*/
+/*    background-color: #894bff; !* Màu mặc định *!*/
+/*    transition: all 1s;*/
+/*}*/
+
+/*!* Đổi màu thanh dọc khi hover *!*/
+/*.customMenu :global(.ant-menu-item):hover::before,*/
+/*.customMenu :global(.ant-menu-submenu-title):hover::before {*/
+/*    background-color: #1890ff; !* Màu khi hover *!*/
+/*}*/
+
+/*!* Đổi màu thanh dọc khi item được chọn *!*/
+/*.customMenu :global(.ant-menu-item-selected)::before {*/
+/*    background-color: #1890ff; !* Màu khi selected *!*/
+/*    height: 24px; !* Có thể tăng chiều cao khi selected *!*/
+/*}*/
+
+/*!* Điều chỉnh vị trí icon để không bị che bởi thanh dọc *!*/
+/*.customMenu :global(.ant-menu-item-icon) {*/
+/*    margin-left: 8px;*/
+/*}*/
+
+/*!* Điều chỉnh submenu *!*/
+/*.customMenu :global(.ant-menu-submenu > .ant-menu) {*/
+/*    padding-left: 0; !* Reset padding cho submenu *!*/
+/*}*/
+
+/*.customMenu :global(.ant-menu-submenu > .ant-menu .ant-menu-item) {*/
+/*    padding-left: 48px; !* Tăng padding cho submenu items *!*/
+/*}*/
+
+/*.customMenu :global(.ant-menu-submenu > .ant-menu .ant-menu-item)::before {*/
+/*    left: 36px; !* Căn chỉnh thanh dọc cho submenu items *!*/
+/*}*/

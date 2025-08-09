@@ -1,0 +1,73 @@
+/* BookingDetailPage.module.css */
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: sans-serif;
+}
+
+.bookingInfo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.priceTable {
+    border-collapse: collapse;
+}
+.priceTable th,
+.priceTable td {
+    border: 1px solid #ccc;
+    padding: 0.5rem 1rem;
+}
+
+.actions {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 300px;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.inputRow {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.button {
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: #1976d2;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.button:disabled {
+    background-color: #9e9e9e;
+    cursor: not-allowed;
+}
+
+.userInfo p {
+    margin: 0.25rem 0;
+}
+
+.promoList {
+    list-style: disc inside;
+    padding-left: 0;
+    margin: 0;
+}

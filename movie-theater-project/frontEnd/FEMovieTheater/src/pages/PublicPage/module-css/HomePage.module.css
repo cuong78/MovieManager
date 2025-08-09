@@ -1,0 +1,107 @@
+.searchBarFrame {
+  display: flex;
+  justify-content: center;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  width: 1000px;
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 0 16px;
+}
+
+.searchBar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 0;
+  background: transparent;
+  font-size: 18px;
+  opacity: 0.5;
+}
+
+.searchBar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  font-size: 20px;
+}
+
+.titleFrame {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 40px;
+}
+
+.title {
+  position: relative;
+  font-size: 22px;
+  color: rgba(3, 78, 162, 1);
+  margin-bottom: 20px;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20%;
+  height: 2px;
+  background-color: rgba(3, 78, 162, 1);
+}
+
+.mainTitle {
+  color: rgba(74, 74, 74, 1);
+  padding-right: 30px;
+  position: relative;
+}
+
+.mainTitle::after {
+  content: '';
+  position: absolute;
+  top: 40%;
+  left: -10px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background-color: rgba(3, 78, 162, 1);
+}
+
+.smallTitle {
+  position: relative;
+  color: #034ea2;
+  cursor: pointer;
+}
+
+.smallTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: #034ea2;
+  transition: width 0.3s ease;
+}
+
+.smallTitle.active::after {
+  width: 100%;
+  animation: underline-slide 0.3s forwards;
+}
+
+@keyframes underline-slide {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+

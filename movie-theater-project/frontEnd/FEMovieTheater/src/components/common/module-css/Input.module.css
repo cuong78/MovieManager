@@ -1,0 +1,47 @@
+
+.error {
+    color: red;
+}
+
+.radioGroup {
+    position: relative;
+    flex: 1;
+    min-width: 80px;
+}
+
+.radioInput {
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.radioGroup label {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.radioInput:checked + label {
+    color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.radioGroup label:hover {
+    border-color: #1d4ed8;
+}
+
+.eyeButton {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+}

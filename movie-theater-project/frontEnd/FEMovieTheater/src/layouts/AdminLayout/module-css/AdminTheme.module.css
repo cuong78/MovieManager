@@ -1,0 +1,85 @@
+.adminDashboard {
+  background: #000;
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+}
+
+.topbar {
+  background: #181818;
+  color: #fff;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  box-shadow: 0 2px 16px #ffa50033;
+  border-bottom: 2.5px solid #ffa500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 32px;
+  margin: 32px 0;
+}
+
+.card {
+  background: #181818;
+  border-radius: 28px;
+  box-shadow: 0 8px 32px #ffa50033, 0 2px 8px #fff3e022;
+  border: none;
+  padding: 36px;
+  margin-bottom: 32px;
+  transition: box-shadow 0.2s, border 0.2s;
+  /* neumorphism */
+  box-shadow: 0 8px 32px #ffa50033, 0 2px 8px #fff3e022, 0 1.5px 0 #ffa500 inset;
+}
+.card:hover {
+  box-shadow: 0 16px 64px #ffa50099, 0 4px 16px #fff3e055;
+}
+
+.button, .glowBtn {
+  background: #ffa500;
+  color: #181818;
+  border: none;
+  border-radius: 20px;
+  font-weight: 900;
+  font-size: 18px;
+  padding: 14px 36px;
+  box-shadow: 0 2px 16px #ffa50055, 0 0 8px #ffa50099;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.button:hover, .glowBtn:hover {
+  background: #fff3e0;
+  color: #181818;
+  box-shadow: 0 4px 32px #ffa50099, 0 0 16px #ffa500cc;
+}
+
+.input {
+  background: #000;
+  color: #ffa500;
+  border: 2px solid #ffa500;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-size: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px #ffa50033;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+  border: 2px solid #fff3e0;
+  box-shadow: 0 4px 24px #ffa50099;
+  outline: none;
+}
+
+.badge {
+  background: #ffa500;
+  color: #181818;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 4px 16px;
+  box-shadow: 0 2px 8px #ffa50055;
+  margin-left: 8px;
+} 

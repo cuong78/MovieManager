@@ -1,0 +1,403 @@
+/* NowShowing.module.css */
+
+.loadingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 470px;
+}
+
+.loadingButton {
+    background-color: #ddd;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #555;
+    cursor: not-allowed;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.movieListWrapper {
+    min-height: 470px;
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 26px;
+}
+
+
+/*.mainContainer {*/
+/*    border-bottom: 4px solid rgb(230, 230, 230);*/
+/*}*/
+
+.movieListContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.banner:hover {
+    transform: scale(1.03);
+    transition: transform 0.3s ease;
+}
+
+.slideWrapper {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 470px;
+
+}
+
+.banner {
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.slideWrapper:hover .banner {
+    transform: scale(1.03);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.slideWrapper:hover .overlay {
+    opacity: 1;
+}
+
+.btnBn {
+    background-color: rgb(250, 146, 62);
+    width: 90px;
+    color: white;
+    padding: 10px 8px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btnTl {
+    background-color: rgb(19, 169, 1);
+    width: 90px;
+    color: white;
+    padding: 10px 20px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btnBn:hover {
+    background-color: rgb(255, 223, 198);
+    color: rgba(74, 74, 74, 1);
+}
+
+.btnTl:hover {
+    background-color: rgb(222, 255, 218);
+    color: rgba(74, 74, 74, 1);
+}
+
+.ratingTag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    background-color: rgba(0, 0, 0, 0.6); /* Nền tối mờ để nổi bật */
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ageTag {
+    background-color: crimson;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.title {
+    text-align: center;
+}
+
+.movieTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000000; /* hoặc #000 tùy nền */
+}
+
+.viewMoreBtn {
+    border: 1px solid rgba(245, 129, 31, 1);
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: rgba(245, 129, 31, 1);
+
+    &:hover {
+        background-color: rgba(245, 129, 31, 1);
+        color: white;
+    }
+}
+
+/* NowShowing.module.css */
+.mainContainer {
+    border-bottom: 4px solid rgb(230, 230, 230);
+    display: flex;
+    justify-content: center;
+}
+
+.nowShowingContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.swiperMovie {
+    width: 100%;
+    padding: 20px 0;
+    min-width: 1200px;
+}
+
+/*.banner:hover {*/
+/*    transform: scale(1.03);*/
+/*    transition: transform 0.3s ease;*/
+/*}*/
+
+/*.slideWrapper {*/
+/*    position: relative;*/
+/*    border-radius: 8px;*/
+/*    overflow: hidden;*/
+/*}*/
+
+/*.banner {*/
+/*    width: 100%;*/
+/*    height: auto;*/
+/*    object-fit: cover;*/
+/*    border-radius: 8px;*/
+/*    display: block;*/
+/*    transition: transform 0.3s ease;*/
+/*}*/
+
+/*.slideWrapper:hover .banner {*/
+/*    transform: scale(1.03);*/
+/*}*/
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/*.slideWrapper:hover .overlay {*/
+/*    opacity: 1;*/
+/*}*/
+
+.btnBn {
+    background-color: rgb(250, 146, 62);
+    width: 90px;
+    color: white;
+    padding: 10px 8px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btnTl {
+    background-color: rgb(19, 169, 1);
+    width: 90px;
+    color: white;
+    padding: 10px 20px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btnBn:hover {
+    background-color: rgb(255, 223, 198);
+    color: rgba(74, 74, 74, 1);
+}
+
+.btnTl:hover {
+    background-color: rgb(222, 255, 218);
+    color: rgba(74, 74, 74, 1);
+}
+
+.swiperButton {
+    color: white;
+    background-color: rgba(0, 0, 0, 0.4);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-button-prev {
+    left: -20px; /* điều chỉnh tùy vào padding/margin container */
+}
+
+.swiper-button-next {
+    right: -20px;
+}
+
+.swiperButton:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+    color: black;
+}
+
+.btnPreFrame {
+    width: 20%;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    margin-right: 10px;
+    margin-bottom: 85px;
+}
+
+.btnNexFrame {
+    width: 20%;
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+    margin-bottom: 85px;
+}
+
+.ratingTag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    background-color: rgba(0, 0, 0, 0.6); /* Nền tối mờ để nổi bật */
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ageTag {
+    background-color: crimson;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*.slideWrapper {*/
+/*    position: relative;*/
+/*    width: 100%;*/
+/*}*/
+
+/*.banner {*/
+/*    width: 100%;*/
+/*    height: auto;*/
+/*    border-radius: 8px;*/
+/*}*/
+
+.title {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.movieTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000000; /* hoặc #000 tùy nền */
+}
+
+.time {
+    position: absolute;
+    top: 0; /* gắn lên đỉnh */
+    left: 50%;
+    transform: translate(-50%, -50%); /* đẩy lên nửa chiều cao của chính nó */
+    z-index: 2; /* đảm bảo nằm trên ảnh */
+}
+
+.movieTime {
+    background-color: rgba(121, 121, 121, 0.7);
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    width: 70px;
+    display: flex;
+    justify-content: center;
+}
+

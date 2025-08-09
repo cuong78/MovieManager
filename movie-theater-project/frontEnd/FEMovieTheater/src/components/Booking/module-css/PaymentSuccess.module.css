@@ -1,0 +1,511 @@
+.container {
+    min-height: 100vh;
+    /*background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);*/
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content {
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.successHeader {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.successHeader::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+    50% { transform: translateX(0%) translateY(0%) rotate(180deg); }
+}
+
+.successIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.successIcon svg {
+    color: white;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.successTitle {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.successSubtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0 0 24px 0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+}
+
+.bookingId {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.bookingId span {
+    color: #ffd700;
+    font-family: 'Courier New', monospace;
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px;
+}
+
+.leftColumn,
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.cardHeader svg {
+    color: #667eea;
+}
+
+.cardHeader h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.movieInfo {
+    padding: 20px;
+}
+
+.movieTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 16px 0;
+}
+
+.movieDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detailItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.detailItem svg {
+    color: #667eea;
+    flex-shrink: 0;
+}
+
+.ticketsList,
+.foodsList {
+    padding: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.ticketsList::-webkit-scrollbar,
+.foodsList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ticketsList::-webkit-scrollbar-track,
+.foodsList::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.ticketsList::-webkit-scrollbar-thumb,
+.foodsList::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 3px;
+}
+
+.ticketItem,
+.foodItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ticketItem:last-child,
+.foodItem:last-child {
+    border-bottom: none;
+}
+
+.ticketInfo,
+.foodInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.seatNumber {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 16px;
+}
+
+.seatType {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.seatType.vip {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #744210;
+}
+
+.seatType.normal {
+    background: linear-gradient(135deg, #3182ce, #2c5aa0);
+    color: white;
+}
+
+.ticketPrice,
+.foodPrice {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 14px;
+}
+
+.foodQuantity {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5568;
+    min-width: 40px;
+    text-align: center;
+}
+
+.foodType {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.foodName {
+    font-weight: 500;
+    color: #2d3748;
+}
+
+.foodType.combo {
+    background: #ed8936;
+    color: white;
+}
+
+.foodType.item {
+    background: #48bb78;
+    color: white;
+}
+
+.paymentInfo {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.paymentDetail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.paymentDetail span:first-child {
+    color: #4a5568;
+}
+
+.paymentDetail span:last-child {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.paymentMethod {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.paymentMethod span:first-child {
+    font-size: 18px;
+}
+
+.statusPaid {
+    color: #48bb78 !important;
+    background: rgba(72, 187, 120, 0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.priceBreakdown {
+    padding: 20px;
+}
+
+.priceRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.priceRow.discount {
+    color: #48bb78;
+    font-weight: 500;
+}
+
+.priceRow.total {
+    border-top: 2px solid #e2e8f0;
+    margin-top: 12px;
+    padding-top: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a202c;
+}
+
+.ticketActions {
+    padding: 20px;
+    text-align: center;
+}
+
+.qrPlaceholder {
+    margin-bottom: 20px;
+}
+
+.qrCode {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.qrCode small {
+    font-size: 10px;
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+.actionButtons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.actionButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+.bottomActions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+.primaryButton,
+.secondaryButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 160px;
+    justify-content: center;
+}
+
+.primaryButton {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+}
+
+.primaryButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+}
+
+.secondaryButton {
+    background: white;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+}
+
+.secondaryButton:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .successHeader {
+        padding: 30px 20px;
+    }
+
+    .successTitle {
+        font-size: 24px;
+    }
+
+    .bottomActions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .successIcon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .successIcon svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .successTitle {
+        font-size: 20px;
+    }
+
+    .successSubtitle {
+        font-size: 14px;
+    }
+
+    .mainGrid {
+        padding: 16px;
+        gap: 16px;
+    }
+}

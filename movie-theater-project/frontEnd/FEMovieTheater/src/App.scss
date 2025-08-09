@@ -1,0 +1,64 @@
+///* 1. Định nghĩa font-face (Myriad Pro) */
+////@font-face {
+////  font-family: "MyriadPro";
+////  src: url("/src/assets/font/Myriad_Pro_Regular.ttf") format("truetype"); /* hoặc dùng @import nếu dùng Vite */
+////  font-weight: normal;
+////  font-style: normal;
+////  font-display: swap;
+////}
+//
+///* 2. Reset và cấu hình mặc định */
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+  // font-family: "Roboto";
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("roboto.woff2") format("woff2");
+  font-display: swap;
+}
+
+
+body {
+ user-select: none;
+}
+
+
+
+//
+//body {
+//  font-family: "MyriadPro", "Roboto", "Nunito Sans", sans-serif;
+//  font-optical-sizing: auto;
+//  font-style: normal;
+//  line-height: 1.5;
+//  color: #111; /* hoặc màu mặc định chung */
+//  background-color: #fff; /* nếu cần */
+//}
+//
+///* 3. Trường hợp riêng: lỗi cần hiển thị */
+//.errorText {
+//  color: red;
+//  padding-top: 5px;
+//  padding-bottom: 10px;
+//}
+//
+///* 4. Nếu cần reset cụ thể trong blog-detail */
+//.blog-detail-container {
+//  all: unset; /* Hoặc reset chọn lọc nếu cần */
+//  font-family: inherit;
+//}
+//
+//.blog-detail-container * {
+//  all: unset;
+//  font-family: inherit;
+//}
+//body {
+//  font-family: 'Nunito Sans', sans-serif;
+//  font-weight: 400;
+//  font-style: normal;
+//  line-height: 1.5;
+//}

@@ -1,0 +1,27 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    background-color: #f5f5f5;
+}
+
+.card {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.paymentButton {
+    width: 180px;
+    height: 180px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 100%;
+}
