@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useBooking, useCountdown } from "../../hooks/modules/useBooking.ts";
 import EmployeeLayout from "../../layouts/EmployeeLayout/EmployeeLayout.tsx";
 import styles from "../../components/Booking/module-css/BookingConfirmation.module.css";
@@ -12,9 +12,11 @@ import { useNavigate } from "react-router-dom";
 import { apiConfirmBooking } from "../../apis/modules/apiBooking.ts";
 
 import {
-  apiCreateVNPayUrl,
+  apiCreateVietQrPayment,
+  apiCheckPaymentStatus,
   apiProcessCashPayment,
 } from "../../apis/modules/apiPayment.ts";
+import { Modal } from "antd";
 
 const ConfirmFoodOnlyBookingPage: React.FC = () => {
   const { bookingDetail, fetchBookingDetail, fetchCancelBooking } =
@@ -27,6 +29,37 @@ const ConfirmFoodOnlyBookingPage: React.FC = () => {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const navigate = useNavigate();
   const [isConfirming, setIsConfirming] = useState(false);
+  const [qrModalVisible, setQrModalVisible] = useState(false);
+  const [qrData, setQrData] = useState<any>(null);
+  const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (pollingRef.current) clearInterval(pollingRef.current);
+    };
+  }, []);
+
+  const startPaymentPolling = () => {
+    if (pollingRef.current) clearInterval(pollingRef.current);
+    pollingRef.current = setInterval(async () => {
+      try {
+        const status = await apiCheckPaymentStatus();
+        if (status?.status === "PAID") {
+          if (pollingRef.current) clearInterval(pollingRef.current);
+          setQrModalVisible(false);
+          toast.success("Thanh toán thành công!");
+          navigate("/employee/booking-result-detail");
+        } else if (status?.status === "EXPIRED" || status?.status === "NONE") {
+          if (pollingRef.current) clearInterval(pollingRef.current);
+          setQrModalVisible(false);
+          toast.error("Hết thời gian thanh toán!");
+          navigate("/employee");
+        }
+      } catch (e) {
+        console.error("Polling error:", e);
+      }
+    }, 3000);
+  };
 
   useEffect(() => {
     fetchBookingDetail().then();
@@ -84,8 +117,17 @@ const ConfirmFoodOnlyBookingPage: React.FC = () => {
     }
 
     if (ok && selectedPayment === "VNPay") {
-      const result = await apiCreateVNPayUrl();
-      if (result) window.location.href = result;
+      try {
+        const result = await apiCreateVietQrPayment();
+        if (result) {
+          setQrData(result);
+          setQrModalVisible(true);
+          startPaymentPolling();
+        }
+      } catch (e) {
+        toast.error("Không thể tạo mã QR thanh toán!");
+        setIsConfirming(false);
+      }
     }
   };
 
@@ -126,7 +168,7 @@ const ConfirmFoodOnlyBookingPage: React.FC = () => {
                   payments={[
                     {
                       payment: "VNPay",
-                      title: "Thanh toán VNPay",
+                      title: "Chuyển khoản ngân hàng",
                       description: "Không mất phí",
                     },
                     {
@@ -212,6 +254,33 @@ const ConfirmFoodOnlyBookingPage: React.FC = () => {
               </button>
             </div>
           </div>
+
+          {/* VietQR Payment Modal */}
+          <Modal
+            title="Quét mã QR để thanh toán"
+            open={qrModalVisible}
+            onCancel={() => { if (pollingRef.current) clearInterval(pollingRef.current); setQrModalVisible(false); }}
+            footer={null}
+            centered
+            width={450}
+          >
+            <div style={{ textAlign: "center", padding: "20px" }}>
+              {qrData?.qrData?.qrDataURL ? (
+                <img src={qrData.qrData.qrDataURL} alt="VietQR" style={{ maxWidth: "350px" }} />
+              ) : qrData?.qrData?.qrCode ? (
+                <img src={`data:image/png;base64,${qrData.qrData.qrCode}`} alt="VietQR" style={{ maxWidth: "350px" }} />
+              ) : (
+                <p>Đang tạo mã QR...</p>
+              )}
+              <div style={{ marginTop: 16 }}>
+                <p style={{ fontSize: 18, fontWeight: "bold", color: "#1890ff" }}>
+                  Số tiền: {qrData?.totalPrice?.toLocaleString("vi-VN")} VNĐ
+                </p>
+                <p style={{ color: "#888" }}>Mở app ngân hàng và quét mã QR để thanh toán</p>
+                <p style={{ color: "#ff4d4f", fontSize: 13 }}>⏳ Thanh toán sẽ tự động được xác nhận sau khi chuyển khoản thành công</p>
+              </div>
+            </div>
+          </Modal>
 
           {showConfirmModal && (
             <div

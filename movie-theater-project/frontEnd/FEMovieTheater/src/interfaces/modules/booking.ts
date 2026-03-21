@@ -100,7 +100,7 @@ export interface MovieInfo {
 
 export interface Transaction {
     transactionId: number;
-    paymentMethod: "VNPay" | "Momo" | "Cash"; // tuỳ app bạn hỗ trợ
+    paymentMethod: "VIETQR" | "VNPay" | "Momo" | "Cash"; // tuỳ app bạn hỗ trợ
     paymentDate: string;
 }
 

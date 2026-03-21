@@ -1,16 +1,16 @@
 import {useState} from "react";
-import {apiCreateVNPayUrl} from "../../apis/modules/apiPayment.ts";
+import {apiCreateVietQrPayment} from "../../apis/modules/apiPayment.ts";
 
 export const usePayment = () => {
     const [isLoading, setIsLoading] = useState(false);
-    const [vnpayUrl, setVnPayUrl] = useState<string | null>(null);
+    const [qrData, setQrData] = useState<any>(null);
 
-    const fetchCreateVNPayUrl = async () => {
+    const fetchCreateVietQrPayment = async () => {
         try {
             setIsLoading(true);
-            const response = await apiCreateVNPayUrl();
+            const response = await apiCreateVietQrPayment();
             if (response) {
-                setVnPayUrl(response);
+                setQrData(response);
             }
         } finally {
             setIsLoading(false);
@@ -19,7 +19,7 @@ export const usePayment = () => {
 
     return {
         isLoading,
-        vnpayUrl,
-        fetchCreateVNPayUrl
+        qrData,
+        fetchCreateVietQrPayment
     }
 }

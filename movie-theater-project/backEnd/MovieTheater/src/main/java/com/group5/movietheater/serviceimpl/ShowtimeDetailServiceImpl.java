@@ -9,9 +9,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
-import org.springframework.context.ApplicationEventPublisher;
+
+
 
 import com.group5.movietheater.dto.response.MovieShowtimeResponse;
 import com.group5.movietheater.dto.response.ResponseObject;
@@ -22,7 +21,7 @@ import com.group5.movietheater.entity.Seat;
 import com.group5.movietheater.entity.ShowTimeDetailSeat;
 import com.group5.movietheater.entity.Showtime;
 import com.group5.movietheater.entity.ShowtimeDetail;
-import com.group5.movietheater.event.ShowtimeModifiedEvent;
+
 import com.group5.movietheater.repository.SeatRepository;
 import com.group5.movietheater.repository.ShowTimeDetailSeatRepository;
 import com.group5.movietheater.repository.ShowtimeDetailRepository;
@@ -71,7 +70,7 @@ public class ShowtimeDetailServiceImpl implements ShowtimeDetailService {
     private final TicketRepository ticketRepository;
     private final MovieRepository movieRepository;
     private final CinemaRoomRepository cinemaRoomRepository;
-    private final ApplicationEventPublisher eventPublisher;
+
 
     @Transactional
     @Override
@@ -172,12 +171,7 @@ public class ShowtimeDetailServiceImpl implements ShowtimeDetailService {
             // 9. Create seat assignments
             createShowTimeDetailSeats(showtimeDetail, roomSeats);
 
-            // 10. Publish cache invalidation event
-            eventPublisher.publishEvent(new ShowtimeModifiedEvent(
-                showtime.getMovie().getMovieId(), 
-                showtimeDetail.getShowtimeDetailId(), 
-                "CREATE"
-            ));
+
 
             // 11. Create response
             ShowtimeDetailResponse response = mapToShowtimeDetailResponse(showtimeDetail);
@@ -303,12 +297,7 @@ public class ShowtimeDetailServiceImpl implements ShowtimeDetailService {
             showtimeDetail.setDeleted(true);
             showtimeDetailRepository.save(showtimeDetail);
 
-            // Publish cache invalidation event
-            eventPublisher.publishEvent(new ShowtimeModifiedEvent(
-                showtimeDetail.getShowtime().getMovie().getMovieId(),
-                showtimeDetail.getShowtimeDetailId(),
-                "DELETE"
-            ));
+
 
             return ResponseObject.builder()
                     .statusCode(HttpStatus.OK.value())
@@ -428,7 +417,7 @@ public class ShowtimeDetailServiceImpl implements ShowtimeDetailService {
     }
 
     @Override
-    @Cacheable(value = "showtimes:dates", key = "#movieId")
+
     public ResponseObject getUpcomingShowDates(Long movieId) {
         movieRepository
                 .findByMovieIdAndDeletedIsFalse(movieId)
@@ -451,7 +440,7 @@ public class ShowtimeDetailServiceImpl implements ShowtimeDetailService {
     }
 
     @Override
-    @Cacheable(value = "showtimes:movie", key = "#movieId")
+
     public ResponseObject getShowtimeByMovieId(Long movieId) {
         movieRepository
                 .findByMovieIdAndDeletedIsFalse(movieId)

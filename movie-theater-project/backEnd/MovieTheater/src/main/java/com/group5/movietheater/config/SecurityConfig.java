@@ -71,7 +71,9 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**")
                         .permitAll() // Cho phép truy cập Swagger
                         .requestMatchers(
-                                "/api/promotions/available", "/api/payment/vnpay-return", "/api/payment/vnpay-ipn")
+                                "/api/promotions/available",
+                                "/api/token_generate",
+                                "/bank/api/transaction-sync")
                         .permitAll()
                         .requestMatchers("/login/oauth2/code/google")
                         .permitAll()

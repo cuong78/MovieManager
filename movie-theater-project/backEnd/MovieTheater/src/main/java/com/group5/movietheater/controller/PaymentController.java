@@ -1,7 +1,6 @@
 package com.group5.movietheater.controller;
 
 import java.math.BigDecimal;
-import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -26,28 +25,24 @@ public class PaymentController {
 
     private final PaymentService paymentService;
 
-    @PostMapping("/create-vnpay-url")
-    @Operation(summary = "Create VNPay payment URL")
-    public ResponseEntity<ResponseObject> createVnPayUrl() {
+    @PostMapping("/create-vietqr")
+    @Operation(summary = "Create VietQR payment QR code")
+    public ResponseEntity<ResponseObject> createVietQrPayment() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         User user = (User) authentication.getPrincipal();
         String email = user.getEmail();
 
-        return ResponseEntity.ok(paymentService.createVnPayUrl(email));
+        return ResponseEntity.ok(paymentService.createVietQrPayment(email));
     }
 
-    @GetMapping("/vnpay-return")
-    @Operation(summary = "VNPay return URL handler")
-    public ResponseEntity<Map<String, String>> handleVNPayReturn(@RequestParam Map<String, String> params) {
-        Map<String, String> response = paymentService.handleVNPayReturn(params);
-        return ResponseEntity.ok(response);
-    }
+    @GetMapping("/status")
+    @Operation(summary = "Check payment status (for polling)")
+    public ResponseEntity<ResponseObject> getPaymentStatus() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        User user = (User) authentication.getPrincipal();
+        String email = user.getEmail();
 
-    @GetMapping("/vnpay-ipn")
-    @Operation(summary = "VNPay IPN handler")
-    public ResponseEntity<Map<String, String>> handleVNPayIPN(@RequestParam Map<String, String> params) {
-        Map<String, String> response = paymentService.handleVNPayIPN(params);
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(paymentService.getPaymentStatus(email));
     }
 
     @PostMapping("/cash")

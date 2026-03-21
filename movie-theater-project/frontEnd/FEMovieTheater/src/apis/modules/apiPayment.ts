@@ -10,36 +10,27 @@ export const paymentApi = new ApiService<
 
 const mainEndpoint = '/api/payment';
 
-export const apiCreateVNPayUrl = async (): Promise<string | null> => {
+export const apiCreateVietQrPayment = async (): Promise<any | null> => {
     const response = await paymentApi.customPost(
-        `${mainEndpoint}/create-vnpay-url`
+        `${mainEndpoint}/create-vietqr`
     );
 
     if (response) {
-        return response.data.vnpayUrl;
+        return response.data;
     } else {
         return null;
     }
 };
 
-export const apiSendVnpayReturnData = async (
-    query: Record<string, string>
-): Promise<boolean> => {
-    const response = await AxiosInstance.get('/api/payment/vnpay-return', { params: query });
-    // console.log(response)
-    // console.log(response.data)
-    // console.log(response.data.RspCode)
-    return response.data.RspCode === "00";
-};
-
-export const apiSendVnpayIPNData = async (
-    query: Record<string, string>
-): Promise<boolean> => {
-    const response = await AxiosInstance.get('/api/payment/vnpay-ipn', { params: query });
-    return response.data.RspCode === "00";
+export const apiCheckPaymentStatus = async (): Promise<any> => {
+    const response = await AxiosInstance.get(`${mainEndpoint}/status`);
+    return response.data?.data;
 };
 
 export const apiProcessCashPayment = async (cashAmount: number): Promise<boolean> => {
     const response = await AxiosInstance.post('/api/payment/cash', undefined, { params: { cashAmount } });
     return response.data?.statusCode === 200;
 };
+
+// Legacy exports for backward compatibility (redirect to new API)
+export const apiCreateVNPayUrl = apiCreateVietQrPayment;

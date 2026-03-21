@@ -1,16 +1,16 @@
 package com.group5.movietheater.service;
 
 import java.math.BigDecimal;
-import java.util.Map;
 
+import com.group5.movietheater.dto.request.VietQrCallbackRequest;
 import com.group5.movietheater.dto.response.ResponseObject;
 
 public interface PaymentService {
     ResponseObject processCashPayment(String email, BigDecimal cashAmount);
 
-    ResponseObject createVnPayUrl(String email);
+    ResponseObject createVietQrPayment(String email);
 
-    Map<String, String> handleVNPayReturn(Map<String, String> params);
+    ResponseObject handleVietQrCallback(VietQrCallbackRequest callbackRequest);
 
-    Map<String, String> handleVNPayIPN(Map<String, String> params);
+    ResponseObject getPaymentStatus(String email);
 }

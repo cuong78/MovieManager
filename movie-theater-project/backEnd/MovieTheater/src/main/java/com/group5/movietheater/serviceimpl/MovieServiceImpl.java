@@ -36,8 +36,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.data.domain.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
+
 
 import com.group5.movietheater.constant.PredefinedRole;
 import com.group5.movietheater.dto.request.MovieRequest;
@@ -56,11 +55,7 @@ public class MovieServiceImpl implements MovieService {
     private static final String UPCOMING = "UpComing";
     private static final String COMING_SOON = "ComingSoon";
     
-    // Cache constants
-    private static final String CACHE_MOVIES_UPCOMING = "movies:upcoming";
-    private static final String CACHE_MOVIES_SEARCH = "movies:search";
-    private static final String CACHE_MOVIES_DETAIL = "movies:detail";
-    private static final String CACHE_MOVIES_ALL = "movies:all";
+
 
     private final MovieRepository movieRepo;
     private final ShowtimeDetailRepository showtimeDetailRepo;
@@ -73,7 +68,7 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     @Transactional
-    @CacheEvict(value = {CACHE_MOVIES_UPCOMING, CACHE_MOVIES_SEARCH, CACHE_MOVIES_DETAIL, CACHE_MOVIES_ALL}, allEntries = true)
+
     public ResponseObject createMovie(MovieRequest req) {
         validateRunningTime(req.getRunningTime());
         Movie movie = buildMovieEntity(req);
@@ -125,7 +120,7 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     @Transactional
-    @CacheEvict(value = {CACHE_MOVIES_UPCOMING, CACHE_MOVIES_SEARCH, CACHE_MOVIES_DETAIL, CACHE_MOVIES_ALL}, allEntries = true)
+
     public ResponseObject updateMovie(Long id, MovieRequest request) {
         validateRunningTime(request.getRunningTime());
         Movie movie = movieRepo.findById(id).orElseThrow(() -> new NotFoundException(MOVIE_NOT_FOUND));
@@ -209,7 +204,7 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     @Transactional
-    @CacheEvict(value = {CACHE_MOVIES_UPCOMING, CACHE_MOVIES_SEARCH, CACHE_MOVIES_DETAIL, CACHE_MOVIES_ALL}, allEntries = true)
+
     public ResponseObject deleteMovie(Long id) {
         Movie movie =
                 movieRepo.findByMovieIdAndDeletedIsFalse(id).orElseThrow(() -> new NotFoundException(MOVIE_NOT_FOUND));
@@ -242,9 +237,7 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
-    @Cacheable(value = CACHE_MOVIES_ALL, 
-               key = "#page + ':' + #size",
-               condition = "#page <= 10 && (#size == 10 || #size == 20 || #size == 50)")
+
     public ResponseObject getAllMovies(int page, int size) {
         Page<Movie> moviePage = movieRepo.findAll(PageRequest.of(page, size));
         List<MovieListResponse> movieResponses = moviePage.getContent().stream()
@@ -260,7 +253,7 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
-    @Cacheable(value = CACHE_MOVIES_DETAIL, key = "#id")
+
     public ResponseObject getMovieDetailById(Long id) {
         Movie movie =
                 movieRepo.findById(id).orElseThrow(() -> new NotFoundException(MOVIE_NOT_FOUND + " with id: " + id));
@@ -270,7 +263,7 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
-    @Cacheable(value = CACHE_MOVIES_UPCOMING, key = "#page + ':' + #size")
+
     public ResponseObject getUpcomingMovies(int page, int size) {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime endOfTomorrow = LocalDate.now().plusDays(1).atTime(LocalTime.MAX);
@@ -394,10 +387,7 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
-    @Cacheable(value = CACHE_MOVIES_SEARCH, 
-               key = "#keyword + ':' + #type", 
-               condition = "#keyword != null && #keyword.length() > 2 && #page <= 3",
-               unless = "#result.getData() == null || ((org.springframework.data.domain.Page)#result.getData()).isEmpty()")
+
     public ResponseObject searchMovies(String keyword, String type, int page, int size, Set<String> roleNames) {
         if (log.isDebugEnabled()) {
             log.debug("Received roles: {}", roleNames);

@@ -15,14 +15,6 @@ import ScrollToTop from "./components/common/ScrollToTop.tsx";
 import ChatWidget from "./components/common/ChatWidget.tsx";
 
 // Lazy-loaded Pages
-const VnpayReturnPage = lazy(
-  () =>
-    import(
-      /* webpackChunkName: "vnpay-return-page", webpackPrefetch: true */
-      "./pages/BookingPage/VnPayReturnPage.tsx"
-    )
-);
-
 const RedirectPage = lazy(
   () =>
     import(
@@ -59,9 +51,6 @@ export const App: React.FC = () => {
 
               {/* Public Routes */}
               {PublicEndpoint}
-
-              {/* Payment Route */}
-              <Route path="/payment/vnpay-return" element={<VnpayReturnPage />} />
 
               {/* Not Found */}
             </Routes>

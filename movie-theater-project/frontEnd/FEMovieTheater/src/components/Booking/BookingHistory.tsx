@@ -25,7 +25,7 @@ import { Sidebar } from "../Movie/Banner.tsx";
 import { toast } from "react-toastify";
 import TextArea from "antd/es/input/TextArea";
 import { useNavigate } from "react-router-dom";
-import { apiCreateVNPayUrl } from "../../apis/index.ts";
+
 import { apiCreateFeedbackByBooking } from "../../apis/index.ts";
 import axiosInstance from "../../utils/modules/axiosInstance.ts";
 const { Title } = Typography;
@@ -228,8 +228,10 @@ export const BookingHistoryCard: React.FC<BookingCardProps> = ({
         `/booking/confirm/${selectedBooking.movieId}/${selectedBooking.showtimeDetailId}`
       );
     } else if (selectedBooking.status === "CONFIRMED") {
-      const result = await apiCreateVNPayUrl();
-      if (result) window.location.href = result;
+      // Navigate to confirm page for VietQR payment
+      navigate(
+        `/booking/confirm/${selectedBooking.movieId}/${selectedBooking.showtimeDetailId}`
+      );
     }
   };
 

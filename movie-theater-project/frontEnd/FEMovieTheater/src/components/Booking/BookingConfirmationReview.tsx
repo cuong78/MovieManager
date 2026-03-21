@@ -224,7 +224,7 @@ const BookingConfirmationReview: React.FC<BookingConfirmationReviewProps> = ({
                   payments={[
                     {
                       payment: "VNPay",
-                      title: "Thanh toán VNPay",
+                      title: "Chuyển khoản ngân hàng",
                       description: "Không mất phí",
                     },
                     ...(user?.roles.includes("ROLE_EMPLOYEE")

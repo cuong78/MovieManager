@@ -41,19 +41,16 @@ public class Movie {
     @Column(nullable = false, length = 50)
     private String director;
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String trailerUrl;
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false, length = 5)
     private String ageRating;
 
-    @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String posterUrl;
 
     @Column(nullable = false)

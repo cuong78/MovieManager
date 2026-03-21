@@ -319,89 +319,65 @@ const ChatWidget: React.FC = () => {
     }
   };
 
-  const handleVNPayPayment = async (bookingId: string) => {
+  const handleVietQrPayment = async (bookingId: string) => {
     try {
       setLoading(true);
-      const response = await axiosInstance.post('/api/payment/create-vnpay-url');
+      const response = await axiosInstance.post('/api/payment/create-vietqr');
 
       if (response.data.statusCode === 200) {
-        // Open VNPay payment URL in new window
-        const paymentWindow = window.open(response.data.data.vnpayUrl, '_blank');
+        const qrData = response.data.data;
+        const qrImageUrl = qrData?.qrData?.qrDataURL || (qrData?.qrData?.qrCode ? `data:image/png;base64,${qrData.qrData.qrCode}` : null);
         
         addMessage({
           sender: "bot",
-          text: "🏦 Đã mở cửa sổ thanh toán VNPay! Vui lòng hoàn tất thanh toán trong cửa sổ mới.\n\n⏳ Tôi sẽ theo dõi và thông báo khi thanh toán hoàn tất..."
+          text: `🏦 **Mã QR thanh toán đã được tạo!**\n\n💰 Số tiền: **${qrData?.totalPrice?.toLocaleString('vi-VN')} VNĐ**\n\n📱 Mở app ngân hàng và quét mã QR bên dưới để thanh toán.\n⏳ Tôi sẽ theo dõi và thông báo khi thanh toán hoàn tất...${qrImageUrl ? '\n\n![QR Code](' + qrImageUrl + ')' : ''}`
         });
 
-        // Start monitoring payment status
-        startPaymentMonitoring(bookingId, paymentWindow);
+        // Start polling payment status
+        startPaymentPolling(bookingId);
       }
     } catch (error: any) {
       addMessage({
         sender: "bot",
-        text: `❌ Không thể tạo thanh toán VNPay: ${error.response?.data?.message || 'Có lỗi xảy ra'}`
+        text: `❌ Không thể tạo mã QR thanh toán: ${error.response?.data?.message || 'Có lỗi xảy ra'}`
       });
     } finally {
       setLoading(false);
     }
   };
 
-  const startPaymentMonitoring = (bookingId: string, paymentWindow: Window | null) => {
+  const startPaymentPolling = (bookingId: string) => {
     const checkPaymentStatus = async () => {
       try {
-        // Check if payment window is closed (user completed payment)
-        if (paymentWindow && paymentWindow.closed) {
-          // Wait a bit for backend to process the payment
-          setTimeout(async () => {
-            try {
-              // Check booking status to see if payment was successful
-              const statusResponse = await axiosInstance.get(`/api/booking/public/${bookingId}`);
-              
-              if (statusResponse.data.statusCode === 200) {
-                const bookingData = statusResponse.data.data;
-                
-                if (bookingData.status === 'PAID') {
-                  // Payment successful!
-                  addMessage({
-                    sender: "bot",
-                    text: `🎉 **Thanh toán thành công!** 🎉\n\n✅ Booking ID: **${bookingId}**\n🎬 Cảm ơn bạn đã sử dụng dịch vụ của chúng tôi!\n\n🎫 Vé của bạn đã được xác nhận và sẽ được gửi qua email.\n📱 Mã QR sẽ được tạo tự động để quét tại rạp.\n\n🚀 Đang chuyển đến trang chi tiết booking...`
-                  });
-                  
-                  // Redirect to booking result page after a short delay
-                  setTimeout(() => {
-                    navigate('/booking-result-detail');
-                    setIsOpen(false); // Close chat widget
-                  }, 3000);
-                  
-                } else if (bookingData.status === 'CANCELLED' || bookingData.status === 'EXPIRED') {
-                  addMessage({
-                    sender: "bot",
-                    text: `❌ Thanh toán không thành công hoặc đã bị hủy.\n\n🔄 Bạn có thể thử booking lại nếu cần!`
-                  });
-                }
-              }
-            } catch (error) {
-              console.error('Error checking payment status:', error);
-              addMessage({
-                sender: "bot",
-                text: `⚠️ Không thể kiểm tra trạng thái thanh toán. Vui lòng kiểm tra email hoặc trang "Booking của tôi" để xác nhận.`
-              });
-            }
-          }, 2000);
-          
-          return; // Stop monitoring
+        const statusResponse = await axiosInstance.get('/api/payment/status');
+        const status = statusResponse.data?.data?.status;
+
+        if (status === 'PAID') {
+          addMessage({
+            sender: "bot",
+            text: `🎉 **Thanh toán thành công!** 🎉\n\n✅ Booking ID: **${bookingId}**\n🎬 Cảm ơn bạn đã sử dụng dịch vụ của chúng tôi!\n\n🎫 Vé của bạn đã được xác nhận và sẽ được gửi qua email.\n📱 Mã QR sẽ được tạo tự động để quét tại rạp.\n\n🚀 Đang chuyển đến trang chi tiết booking...`
+          });
+          setTimeout(() => {
+            navigate('/booking-result-detail');
+            setIsOpen(false);
+          }, 3000);
+          return; // Stop polling
+        } else if (status === 'EXPIRED' || status === 'NONE') {
+          addMessage({
+            sender: "bot",
+            text: `❌ Thanh toán không thành công hoặc đã hết hạn.\n\n🔄 Bạn có thể thử booking lại nếu cần!`
+          });
+          return; // Stop polling
         }
-        
-        // Continue monitoring if window is still open
-        setTimeout(checkPaymentStatus, 1000);
-        
+
+        // Continue polling
+        setTimeout(checkPaymentStatus, 3000);
       } catch (error) {
-        console.error('Payment monitoring error:', error);
+        console.error('Payment polling error:', error);
+        setTimeout(checkPaymentStatus, 5000);
       }
     };
-    
-    // Start monitoring after a short delay
-    setTimeout(checkPaymentStatus, 2000);
+    setTimeout(checkPaymentStatus, 3000);
   };
 
   const handleBookingAction = (actionData: { movieId: number; showtimeId: number; movieTitle: string }) => {
@@ -811,10 +787,10 @@ const ChatWidget: React.FC = () => {
                       <div className="payment-button-container">
                         <button 
                           className="vnpay-payment-button"
-                          onClick={() => handleVNPayPayment(msg.actionData!.bookingId!)}
+                          onClick={() => handleVietQrPayment(msg.actionData!.bookingId!)}
                           disabled={loading}
                         >
-                          🏦 Thanh toán VNPay
+                          🏦 Thanh toán chuyển khoản
                           <br />
                           <small>Booking ID: {msg.actionData.bookingId}</small>
                         </button>

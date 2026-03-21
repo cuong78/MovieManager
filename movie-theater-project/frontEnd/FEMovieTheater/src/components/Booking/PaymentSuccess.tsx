@@ -64,6 +64,8 @@ const PaymentSuccess: React.FC<PaymentSuccessProps> = ({
 
   const getPaymentMethodIcon = (method: string) => {
     switch (method) {
+      case "VIETQR":
+        return "🏦";
       case "VNPay":
         return "💳";
       case "Momo":

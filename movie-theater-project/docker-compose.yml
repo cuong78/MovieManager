@@ -1,124 +1,77 @@
 services:
-  # PostgreSQL Database
-  postgres:
-    container_name: movie-theater-postgres
-    image: postgres:17.5
+  # === PostgreSQL Database ===
+  db:
+    image: postgres:16-alpine
+    container_name: movietheater-db
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 123456
       POSTGRES_DB: movie_theater
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: ${DBMS_USERNAME:-livestream_user}
+      POSTGRES_PASSWORD: ${DBMS_PASSWORD:-123456}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-
-  # Redis Cache
-  redis:
-    container_name: movie-theater-redis
-    image: redis:7-alpine
-    restart: always
     ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
+      - "5433:5432"   # 5433 bên ngoài để tránh trùng nếu host có sẵn postgres
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+      test: ["CMD-SHELL", "pg_isready -U ${DBMS_USERNAME:-livestream_user} -d movie_theater"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-  # Spring Boot Backend
+  # === Spring Boot Backend ===
   backend:
-    container_name: movie-theater-backend
     build:
       context: ./backEnd/MovieTheater
       dockerfile: Dockerfile
+    container_name: movietheater-backend
     restart: always
     ports:
-      - "8080:8080"
+      - "6868:6868"
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
-      # Application Configuration - Use default profile (application.properties)
-      SPRING_PROFILES_ACTIVE: default
-      
-      # Database Configuration - Override application.properties
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/movie_theater
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 123456
-      
-      # Redis Configuration - Override application.properties
-      SPRING_DATA_REDIS_HOST: redis
-      SPRING_DATA_REDIS_PORT: 6379
-      
-      # JWT Configuration
+      DBMS_CONNECTION: jdbc:postgresql://db:5432/movie_theater
+      DBMS_USERNAME: ${DBMS_USERNAME:-livestream_user}
+      DBMS_PASSWORD: ${DBMS_PASSWORD:-123456}
       JWT_SECRET: ${JWT_SECRET}
-      
-      # Email Configuration
       USERNAME_MAIL: ${USERNAME_MAIL}
       PASSWORD_MAIL: ${PASSWORD_MAIL}
-      
-      # OAuth2 Configuration
       GOOGLE_ID: ${GOOGLE_ID}
       GOOGLE_SECRET: ${GOOGLE_SECRET}
       FACEBOOK_ID: ${FACEBOOK_ID}
       FACEBOOK_SECRET: ${FACEBOOK_SECRET}
-      
-      # External API Keys
       NEWAPI_KEY: ${NEWAPI_KEY}
+      FRONTEND_URL: ${FRONTEND_URL:-https://anhcuong.space/#/}
       GEMINI_KEY: ${GEMINI_KEY}
-      
-      # Frontend URLs (for local development)
-      FRONTEND_URL: ${FRONTEND_URL}
-      FRONTEND_URL_PAYMENT_RETURN: http://localhost:5173/#/vnpay-return
-      FRONTEND_URL_EMAIL_VERIFICATION: http://localhost:5173/#/verify-email
-      
-      # Redis Host Configuration for container
-      HOST_REDIS: ${HOST_REDIS}
-      PORT_REDIS: ${PORT_REDIS}
-      
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
+      VIETQR_CB_USERNAME: ${VIETQR_CB_USERNAME}
+      VIETQR_CB_PASSWORD: ${VIETQR_CB_PASSWORD}
+      VIETQR_CB_SECRET: ${VIETQR_CB_SECRET}
+      VIETQR_API_USERNAME: ${VIETQR_API_USERNAME}
+      VIETQR_API_PASSWORD: ${VIETQR_API_PASSWORD}
+      VIETQR_API_BASE_URL: ${VIETQR_API_BASE_URL:-https://api.vietqr.org}
+      VIETQR_BANK_CODE: ${VIETQR_BANK_CODE}
+      VIETQR_ACCOUNT_NO: ${VIETQR_ACCOUNT_NO}
+      VIETQR_ACCOUNT_NAME: ${VIETQR_ACCOUNT_NAME}
     healthcheck:
-      test: ["CMD-SHELL", "nc -z localhost 8080 || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
-
-  # React Frontend
-  frontend:
-    container_name: movie-theater-frontend
-    build:
-      context: ./frontEnd/FEMovieTheater
-      dockerfile: Dockerfile
-    restart: always
-    ports:
-      - "5173:80"
-    environment:
-      - VITE_API_BASE_URL=http://localhost:8080
-    depends_on:
-      backend:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:80 || exit 1"]
+      test: ["CMD", "wget", "-qO-", "http://localhost:6868/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
+      start_period: 60s
+
+  # === React/Vite Frontend (served by Nginx) ===
+  frontend:
+    build:
+      context: ./frontEnd/FEMovieTheater
+      dockerfile: Dockerfile
+    container_name: movietheater-frontend
+    restart: always
+    ports:
+      - "3939:3939"
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   postgres_data:
-    driver: local
-  redis_data:
-    driver: local
-
-networks:
-  default:
-    name: movie-theater-network

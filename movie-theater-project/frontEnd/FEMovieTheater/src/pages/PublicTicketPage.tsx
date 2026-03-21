@@ -22,7 +22,7 @@ const PublicTicketPage: React.FC = () => {
     if (!bookingId) return;
     setLoading(true);
     axios
-      .get(`http://76.13.212.30:6868/api/booking/public/${bookingId}`)
+      .get(`http://localhost:8080/api/booking/public/${bookingId}`)
       .then((res) => {
         if (res.data && res.data.statusCode === 200 && res.data.data) {
           setBooking(res.data.data);
@@ -39,21 +39,21 @@ const PublicTicketPage: React.FC = () => {
       .finally(() => setLoading(false));
   }, [bookingId]);
 
-  if (loading) return <div style={{textAlign: 'center'}}>Đang tải vé...</div>;
-  if (error) return <div style={{color: 'red', textAlign: 'center'}}>{error}</div>;
+  if (loading) return <div style={{ textAlign: 'center' }}>Đang tải vé...</div>;
+  if (error) return <div style={{ color: 'red', textAlign: 'center' }}>{error}</div>;
   if (!booking) return null;
 
   // Add an SVG arrow icon for the download button
   const DownloadArrowIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 4V20M12 20L5 13M12 20L19 13" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M12 4V20M12 20L5 13M12 20L19 13" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 
   return (
-    <div style={{maxWidth: 1200, margin: '40px auto', padding: 0}}>
-      <h2 style={{textAlign: 'center', color: '#ff9800', margin: '32px 0 24px', letterSpacing: 2}}>Movie Ticket</h2>
-      <div style={{display: 'flex', flexWrap: 'wrap', gap: 40, justifyContent: 'center', alignItems: 'flex-start'}}>
+    <div style={{ maxWidth: 1200, margin: '40px auto', padding: 0 }}>
+      <h2 style={{ textAlign: 'center', color: '#ff9800', margin: '32px 0 24px', letterSpacing: 2 }}>Movie Ticket</h2>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40, justifyContent: 'center', alignItems: 'flex-start' }}>
         {booking.tickets?.map((ticket, idx) => (
           <div
             key={idx}
@@ -75,31 +75,31 @@ const PublicTicketPage: React.FC = () => {
               transition: 'box-shadow 0.2s',
             }}
           >
-            <div style={{position: 'absolute', top: 22, right: 36, color: '#ff9800', fontWeight: 700, fontSize: 26, opacity: 0.13, letterSpacing: 2}}>
+            <div style={{ position: 'absolute', top: 22, right: 36, color: '#ff9800', fontWeight: 700, fontSize: 26, opacity: 0.13, letterSpacing: 2 }}>
               #{idx + 1}
             </div>
-            <div style={{display: 'flex', flexDirection: 'row', width: '100%', alignItems: 'center', justifyContent: 'space-between'}}>
-              <div style={{flex: 1, minWidth: 0}}>
-                <div style={{fontSize: 24, fontWeight: 700, marginBottom: 18, color: '#ff9800', letterSpacing: 1}}>Booking code: <span style={{color: '#333'}}>{booking.bookingId}</span></div>
-                <div style={{marginBottom: 12, fontSize: 20}}>
-                  <b>Seat:</b> <span style={{fontSize: 26, color: '#d84315', fontWeight: 700}}>{ticket.seatName}</span>
+            <div style={{ display: 'flex', flexDirection: 'row', width: '100%', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 24, fontWeight: 700, marginBottom: 18, color: '#ff9800', letterSpacing: 1 }}>Booking code: <span style={{ color: '#333' }}>{booking.bookingId}</span></div>
+                <div style={{ marginBottom: 12, fontSize: 20 }}>
+                  <b>Seat:</b> <span style={{ fontSize: 26, color: '#d84315', fontWeight: 700 }}>{ticket.seatName}</span>
                 </div>
-                <div style={{marginBottom: 10, fontSize: 19}}>
-                  <b>Room:</b> <span style={{color: '#ff9800'}}>{ticket.roomName}</span>
+                <div style={{ marginBottom: 10, fontSize: 19 }}>
+                  <b>Room:</b> <span style={{ color: '#ff9800' }}>{ticket.roomName}</span>
                 </div>
               </div>
-              <div style={{flex: 1, minWidth: 0}}>
-                <div style={{marginBottom: 10, fontSize: 19}}>
-                  <b>Showtime:</b> <span style={{color: '#388e3c'}}>{new Date(ticket.showtime).toLocaleString('en-US')}</span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ marginBottom: 10, fontSize: 19 }}>
+                  <b>Showtime:</b> <span style={{ color: '#388e3c' }}>{new Date(ticket.showtime).toLocaleString('en-US')}</span>
                 </div>
-                <div style={{marginBottom: 10, fontSize: 17}}>
+                <div style={{ marginBottom: 10, fontSize: 17 }}>
                   <b>Booked at:</b> {new Date(booking.createdAt).toLocaleString('en-US')}
                 </div>
-                <div style={{marginBottom: 10, fontSize: 17}}>
-                  <b>Status:</b> <span style={{color: booking.status === 'PAID' ? '#388e3c' : '#d32f2f', fontWeight: 600}}>{booking.status === 'PAID' ? 'Paid' : 'Unpaid'}</span>
+                <div style={{ marginBottom: 10, fontSize: 17 }}>
+                  <b>Status:</b> <span style={{ color: booking.status === 'PAID' ? '#388e3c' : '#d32f2f', fontWeight: 600 }}>{booking.status === 'PAID' ? 'Paid' : 'Unpaid'}</span>
                 </div>
               </div>
-              <div style={{flex: 1, minWidth: 0, textAlign: 'center'}}>
+              <div style={{ flex: 1, minWidth: 0, textAlign: 'center' }}>
                 <button
                   onClick={() => {
                     const doc = new jsPDF({ orientation: 'portrait', unit: 'px', format: [400, 400] });

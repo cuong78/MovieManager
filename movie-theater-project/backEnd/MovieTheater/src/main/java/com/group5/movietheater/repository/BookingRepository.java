@@ -89,4 +89,7 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
     Optional<Movie> findMovieByBookingId(@Param("bookingId") String bookingId);
 
     List<Booking> findByStatus(BookingStatus bookingStatus);
+
+    @Query("SELECT b FROM Booking b WHERE b.bookingId LIKE CONCAT('%', :suffix)")
+    Optional<Booking> findByBookingIdEndingWith(@Param("suffix") String suffix);
 }

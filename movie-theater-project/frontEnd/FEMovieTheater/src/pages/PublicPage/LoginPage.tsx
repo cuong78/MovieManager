@@ -71,22 +71,22 @@ const LoginPage: React.FC = () => {
 
   useEffect(() => {
     const parseHashParams = () => {
-      const hash = window.location.hash; 
+      const hash = window.location.hash;
       const hashIndex = hash.indexOf("?");
       if (hashIndex === -1) return {};
-  
-      const paramString = hash.substring(hashIndex + 1); 
+
+      const paramString = hash.substring(hashIndex + 1);
       const params = new URLSearchParams(paramString);
-  
+
       return {
         token: params.get("token"),
         refreshToken: params.get("refreshToken"),
         error: params.get("error"),
       };
     };
-  
+
     const { token, refreshToken, error } = parseHashParams();
-  
+
     if (token && refreshToken) {
       localStorage.setItem("token", token);
       localStorage.setItem("refreshToken", refreshToken);
@@ -94,12 +94,12 @@ const LoginPage: React.FC = () => {
       navigate("/redirect");
     } else if (error) {
       toast.error(`Đăng nhập Google thất bại: ${error.replace(/_/g, " ")}`);
-  
-      const cleanedHash = window.location.hash.split("?")[0]; 
+
+      const cleanedHash = window.location.hash.split("?")[0];
       window.history.replaceState({}, document.title, cleanedHash);
     }
   }, [navigate, handleDecodeToken]);
-  
+
 
   return (
     <div className={styles.loginBackground}>
@@ -201,7 +201,7 @@ const LoginPage: React.FC = () => {
                     }}
                     onClick={() => {
                       window.location.href =
-                        "http://76.13.212.30:8080/oauth2/authorization/google";
+                        "http://localhost:8080/oauth2/authorization/google";
                     }}
                   >
                     <img
@@ -237,7 +237,7 @@ const LoginPage: React.FC = () => {
                   size="large"
                   onClick={() => {
                     window.location.href =
-                      "http://76.13.212.30:8080/oauth2/authorization/facebook";
+                      "http://localhost:8080/oauth2/authorization/facebook";
                   }}
                 >
                   Login with Facebook
