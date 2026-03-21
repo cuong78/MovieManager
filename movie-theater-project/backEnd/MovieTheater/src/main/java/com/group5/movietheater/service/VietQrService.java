@@ -128,16 +128,27 @@ public class VietQrService {
             }
 
             log.info("VietQR QR code generated for booking: {}, orderId: {}", bookingId, orderId);
-            log.info("VietQR response keys: {}", responseBody.keySet());
+            log.info("VietQR full response: {}", responseBody);
 
-            // VietQR API returns "qrLink" (webpage URL), not a direct image.
+            // Extract the full content from VietQR's API response
+            // VietQR returns "content" with their prefix already added, e.g. "VQRacabf5605e MV f44ca3ce60c8"
+            String fullContent = content; // fallback to our original content
+            if (responseBody.containsKey("content") && responseBody.get("content") != null) {
+                String vietqrContent = String.valueOf(responseBody.get("content"));
+                if (!vietqrContent.isEmpty()) {
+                    fullContent = vietqrContent;
+                    log.info("Using content from VietQR response: {}", fullContent);
+                }
+            }
+
             // Build a direct QR image URL using VietQR's free image API
+            // Use the full content (with VietQR prefix) so the bank transfer matches
             String qrImageUrl = String.format(
                     "https://img.vietqr.io/image/%s-%s-compact2.png?amount=%d&addInfo=%s&accountName=%s",
                     vietQrConfig.getBankCode(),
                     vietQrConfig.getAccountNo(),
                     booking.getTotalPrice().longValue(),
-                    java.net.URLEncoder.encode(content, StandardCharsets.UTF_8),
+                    java.net.URLEncoder.encode(fullContent, StandardCharsets.UTF_8),
                     java.net.URLEncoder.encode(vietQrConfig.getAccountName(), StandardCharsets.UTF_8));
 
             responseBody.put("qrDataURL", qrImageUrl);

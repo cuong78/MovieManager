@@ -53,7 +53,7 @@ export const MemberEndpoint = (
       element={<SeatAndFoodPage />}
     />
     <Route
-      path="/booking/confirm/:movieId/:showtimeId"
+      path="/booking/confirm"
       element={<ConfirmBookingPage />}
     />
     <Route path="/booking-result-detail" element={<PaymentResultPage />} />

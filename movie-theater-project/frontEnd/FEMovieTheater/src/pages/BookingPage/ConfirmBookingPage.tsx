@@ -5,7 +5,7 @@ import { useBooking, useCountdown } from "../../hooks/modules/useBooking.ts";
 import { LoadingComponent } from "../../components/common/Loading.tsx";
 import { useApplicablePromotions } from "../../hooks/modules/useBooking.ts";
 import { apiConfirmBooking } from "../../apis/modules/apiBooking.ts";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { PromotionResponse } from "../../interfaces/modules/promotion.ts";
 import { CouponResponse } from "../../interfaces/modules/coupon.ts";
@@ -31,10 +31,7 @@ const ConfirmBookingPage: React.FC = () => {
   const [selectedPoint, setSelectedPoint] = useState<number>(0);
   const navigate = useNavigate();
   const { remainingSeconds } = useCountdown();
-  const { movieId, showtimeId } = useParams<{
-    movieId: string;
-    showtimeId: string;
-  }>();
+
   const { fetchCancelBooking } = useBooking();
   const [isConfirming, setIsConfirming] = useState(false);
 
@@ -83,7 +80,7 @@ const ConfirmBookingPage: React.FC = () => {
           if (pollingRef.current) clearInterval(pollingRef.current);
           setQrModalVisible(false);
           toast.error("Hết thời gian thanh toán!");
-          navigate(`/booking/select-seat/${movieId}/${showtimeId}`);
+          navigate(`/`);
         }
       } catch (e) {
         console.error("Polling error:", e);
@@ -142,12 +139,12 @@ const ConfirmBookingPage: React.FC = () => {
   const handleCancelBooking = async () => {
     toast.success("Quay lại trang chọn ghế");
     await fetchCancelBooking();
-    navigate(`/booking/select-seat/${movieId}/${showtimeId}`);
+    navigate(`/`);
   };
 
   const handleBackToSelectSeat = async () => {
     await fetchCancelBooking();
-    navigate(`/booking/select-seat/${movieId}/${showtimeId}`);
+    navigate(`/`);
   };
 
   const handleCloseQrModal = () => {

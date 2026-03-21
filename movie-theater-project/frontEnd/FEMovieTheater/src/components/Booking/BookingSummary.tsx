@@ -88,13 +88,9 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
         }
 
         if (user?.roles.includes("ROLE_EMPLOYEE")) {
-          navigate(
-            `/employee/booking/confirm/${movieId}/${showtimeDetail.showtimeDetailId}`
-          );
+          navigate(`/employee/booking/confirm`);
         } else {
-          navigate(
-            `/booking/confirm/${movieId}/${showtimeDetail.showtimeDetailId}`
-          );
+          navigate(`/booking/confirm`);
         }
       }
     } catch (error) {

@@ -80,7 +80,7 @@ export const EmployeeEndpoint = (
     />
     <Route path="booking/food-only" element={<OnlyFoodBookingPage />} />
     <Route
-      path="booking/confirm/:movieId/:showtimeId"
+      path="booking/confirm"
       element={<ConfirmBookingPage />}
     />
     <Route

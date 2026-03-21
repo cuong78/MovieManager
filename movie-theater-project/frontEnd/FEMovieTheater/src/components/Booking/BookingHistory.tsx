@@ -223,15 +223,8 @@ export const BookingHistoryCard: React.FC<BookingCardProps> = ({
   }, []);
   const navigate = useNavigate();
   const handleContinue = async (selectedBooking: MyBookingResponse) => {
-    if (selectedBooking.status === "PENDING") {
-      navigate(
-        `/booking/confirm/${selectedBooking.movieId}/${selectedBooking.showtimeDetailId}`
-      );
-    } else if (selectedBooking.status === "CONFIRMED") {
-      // Navigate to confirm page for VietQR payment
-      navigate(
-        `/booking/confirm/${selectedBooking.movieId}/${selectedBooking.showtimeDetailId}`
-      );
+    if (selectedBooking.status === "PENDING" || selectedBooking.status === "CONFIRMED") {
+      navigate(`/booking/confirm`);
     }
   };
 

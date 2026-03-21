@@ -113,10 +113,19 @@ public class PaymentServiceImpl implements PaymentService {
             return new ResponseObject(HttpStatus.OK.value(), "Ignored non-credit transaction", null);
         }
 
-        // Find booking by orderId (which is derived from bookingId)
+        // Find booking by orderId or by parsing content
         String orderId = callbackRequest.getOrderId();
+        String content = callbackRequest.getContent();
+
+        // If orderId is missing, try to extract from content (VietQR prepends its own code like "VQRxxx MV <orderId>")
+        if ((orderId == null || orderId.isEmpty()) && content != null && content.contains("MV ")) {
+            int mvIndex = content.indexOf("MV ");
+            orderId = content.substring(mvIndex + 3).trim();
+            log.info("Extracted orderId from content: {}", orderId);
+        }
+
         if (orderId == null || orderId.isEmpty()) {
-            log.warn("VietQR callback missing orderId");
+            log.warn("VietQR callback missing orderId and could not extract from content: {}", content);
             return new ResponseObject(HttpStatus.BAD_REQUEST.value(), "Missing orderId", null);
         }
 
@@ -127,8 +136,21 @@ public class PaymentServiceImpl implements PaymentService {
             bookingOpt = bookingRepository.findByBookingIdEndingWith(orderId);
         }
 
+        // Last resort: try extracting orderId from content if orderId-based search failed
+        if (bookingOpt.isEmpty() && content != null && content.contains("MV ")) {
+            int mvIndex = content.indexOf("MV ");
+            String contentOrderId = content.substring(mvIndex + 3).trim();
+            if (!contentOrderId.equals(orderId)) {
+                log.info("Retrying with orderId from content: {}", contentOrderId);
+                bookingOpt = bookingRepository.findById(contentOrderId);
+                if (bookingOpt.isEmpty()) {
+                    bookingOpt = bookingRepository.findByBookingIdEndingWith(contentOrderId);
+                }
+            }
+        }
+
         if (bookingOpt.isEmpty()) {
-            log.warn("No booking found for orderId: {}", orderId);
+            log.warn("No booking found for orderId: {}, content: {}", orderId, content);
             return new ResponseObject(HttpStatus.NOT_FOUND.value(), "Booking not found", null);
         }
 

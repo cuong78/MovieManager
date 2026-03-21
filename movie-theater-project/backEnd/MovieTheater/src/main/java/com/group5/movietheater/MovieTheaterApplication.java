@@ -1,5 +1,6 @@
 package com.group5.movietheater;
 
+import com.group5.movietheater.config.DotenvLoader;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -17,6 +18,7 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 public class MovieTheaterApplication {
 
     public static void main(String[] args) {
+        DotenvLoader.loadEnv();
         SpringApplication.run(MovieTheaterApplication.class, args);
     }
 }
