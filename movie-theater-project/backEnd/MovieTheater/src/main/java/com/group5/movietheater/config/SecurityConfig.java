@@ -68,7 +68,8 @@ public class SecurityConfig {
                                 "/api/chat-with-guest"
                                 )
                         .permitAll() // Các endpoint không cần xác thực
-                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**")
+                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**",
+                                "/api/swagger-ui/**", "/api/v3/api-docs/**")
                         .permitAll() // Cho phép truy cập Swagger
                         .requestMatchers(
                                 "/api/promotions/available",

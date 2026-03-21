@@ -44,6 +44,8 @@ public class Filter extends OncePerRequestFilter {
             "/swagger-ui/**",
             "/v3/api-docs/**",
             "/swagger-resources/**",
+            "/api/swagger-ui/**",
+            "/api/v3/api-docs/**",
             "/api/login",
             "/api/register",
             "/api/refresh-token",
