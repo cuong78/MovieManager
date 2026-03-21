@@ -22,7 +22,7 @@ const PublicTicketPage: React.FC = () => {
     if (!bookingId) return;
     setLoading(true);
     axios
-      .get(`http://localhost:8080/api/booking/public/${bookingId}`)
+      .get(`http://76.13.212.30:6868/api/booking/public/${bookingId}`)
       .then((res) => {
         if (res.data && res.data.statusCode === 200 && res.data.data) {
           setBooking(res.data.data);

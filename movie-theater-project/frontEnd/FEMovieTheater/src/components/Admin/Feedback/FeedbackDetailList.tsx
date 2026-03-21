@@ -97,7 +97,7 @@ const FeedbackDetailList: React.FC<FeedbackDetailListProps> = ({ movieId }) => {
       if (!usernames[userId]) {
         try {
           const res = await axios.get(
-            `http://localhost:8080/users/${userId}/username`
+            `http://76.13.212.30:6868/users/${userId}/username`
           );
           if (res.data?.statusCode === 200 && res.data.data) {
             setUsernames((prev) => ({ ...prev, [userId]: res.data.data }));

@@ -276,9 +276,11 @@ public class PaymentServiceImpl implements PaymentService {
         StringBuilder signData = new StringBuilder();
         for (Map.Entry<String, String> entry : params.entrySet()) {
             signData.append(URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8))
+//signData.append(entry.getKey())
                     // Fix: Use char instead of string for append operations
                     .append(EQUALS_CHAR)
                     .append(URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8))
+//.append(entry.getValue()) 
                     .append(AMPERSAND_CHAR);
         }
         return signData.deleteCharAt(signData.length() - 1).toString();
