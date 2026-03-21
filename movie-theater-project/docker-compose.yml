@@ -11,12 +11,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5433:5432"   # 5433 bên ngoài để tránh trùng nếu host có sẵn postgres
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DBMS_USERNAME:-livestream_user} -d movie_theater"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - "5433:5432"
 
   # === Spring Boot Backend ===
   backend:
@@ -28,8 +23,7 @@ services:
     ports:
       - "6868:6868"
     depends_on:
-      db:
-        condition: service_healthy
+      - db
     environment:
       DBMS_CONNECTION: jdbc:postgresql://db:5432/movie_theater
       DBMS_USERNAME: ${DBMS_USERNAME:-livestream_user}
@@ -53,12 +47,6 @@ services:
       VIETQR_BANK_CODE: ${VIETQR_BANK_CODE}
       VIETQR_ACCOUNT_NO: ${VIETQR_ACCOUNT_NO}
       VIETQR_ACCOUNT_NAME: ${VIETQR_ACCOUNT_NAME}
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:6868/api/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
 
   # === React/Vite Frontend (served by Nginx) ===
   frontend:
@@ -70,8 +58,7 @@ services:
     ports:
       - "3939:3939"
     depends_on:
-      backend:
-        condition: service_healthy
+      - backend
 
 volumes:
   postgres_data:
