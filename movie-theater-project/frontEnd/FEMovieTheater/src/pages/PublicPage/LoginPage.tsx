@@ -201,7 +201,7 @@ const LoginPage: React.FC = () => {
                     }}
                     onClick={() => {
                       window.location.href =
-                        "http://localhost:8080/oauth2/authorization/google";
+                        "/oauth2/authorization/google";
                     }}
                   >
                     <img
@@ -237,7 +237,7 @@ const LoginPage: React.FC = () => {
                   size="large"
                   onClick={() => {
                     window.location.href =
-                      "http://localhost:8080/oauth2/authorization/facebook";
+                      "/oauth2/authorization/facebook";
                   }}
                 >
                   Login with Facebook
