@@ -75,7 +75,9 @@ public class Filter extends OncePerRequestFilter {
             "/api/booking/public/**",
             "/api/users/{userId}/username",
             "/api/feedbacks/movie/{movieId}",
-            "/api/chat-with-guest"
+            "/api/chat-with-guest",
+            "/api/token_generate",
+            "/bank/api/transaction-sync"
             );
 
     // kiểm tra xem request có thuộc danh sách publicAPI
