@@ -1,4 +1,4 @@
-package com.fptu.eduBoostBackend.config;
+package com.group5.movietheater.config;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
@@ -14,7 +14,8 @@ import org.springframework.context.annotation.Configuration;
                 version = "1.0"
         ),
         servers = {
-                @io.swagger.v3.oas.annotations.servers.Server(url = "https://eduboost.school", description = "Production"),
+                @io.swagger.v3.oas.annotations.servers.Server(url = "https://anhcuong.space", description = "Production"),
+                @io.swagger.v3.oas.annotations.servers.Server(url = "http://localhost:6868", description = "Local Dev"),
         }
 )
 @SecurityScheme(
@@ -26,4 +27,3 @@ import org.springframework.context.annotation.Configuration;
 )
 public class OpenApiConfig {
 }
-
