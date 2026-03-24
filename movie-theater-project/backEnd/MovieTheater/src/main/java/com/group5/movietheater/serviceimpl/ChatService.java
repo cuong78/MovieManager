@@ -4,6 +4,8 @@ import com.group5.movietheater.dto.request.ChatRequest;
 import com.group5.movietheater.entity.*;
 import com.group5.movietheater.repository.*;
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
@@ -24,6 +26,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class ChatService {
+    private static final Logger log = LoggerFactory.getLogger(ChatService.class);
+
     private final ChatClient.Builder chatClientBuilder;
     private final JdbcChatMemoryRepository jdbcChatMemoryRepository;
     private final Map<String, ChatClient> chatClientCache = new ConcurrentHashMap<>();
@@ -37,6 +41,10 @@ public class ChatService {
     private static final String USER_PREFIX = "user_";
     private static final String GUEST_PREFIX = "guest_";
     private static final int GUEST_ID_LENGTH = 8;
+
+    // Retry constants
+    private static final int MAX_RETRIES = 3;
+    private static final long INITIAL_BACKOFF_MS = 5000; // 5 seconds
 
 
     public ChatService(ChatClient.Builder builder, JdbcChatMemoryRepository jdbcChatMemoryRepository,
@@ -62,9 +70,42 @@ public class ChatService {
         SystemMessage systemMessage = new SystemMessage(systemPrompt);
         UserMessage userMessage = new UserMessage(chatRequest.message());
 
-        return chatClient.prompt(new Prompt(List.of(systemMessage, userMessage)))
-                .call()
-                .content();
+        // Retry with exponential backoff for rate limit (429) errors
+        for (int attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+            try {
+                return chatClient.prompt(new Prompt(List.of(systemMessage, userMessage)))
+                        .call()
+                        .content();
+            } catch (Exception e) {
+                if (isRateLimitError(e) && attempt < MAX_RETRIES) {
+                    long backoffMs = INITIAL_BACKOFF_MS * (1L << (attempt - 1)); // 5s, 10s, 20s
+                    log.warn("Gemini API rate limit hit (attempt {}/{}). Retrying in {}ms...",
+                            attempt, MAX_RETRIES, backoffMs);
+                    try {
+                        Thread.sleep(backoffMs);
+                    } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                        throw new RuntimeException("Chat request interrupted", ie);
+                    }
+                } else if (isRateLimitError(e)) {
+                    log.error("Gemini API rate limit exceeded after {} retries", MAX_RETRIES, e);
+                    return "⚠️ Xin lỗi, hệ thống AI đang quá tải. Vui lòng thử lại sau ít phút nhé! 🙏";
+                } else {
+                    log.error("Unexpected error calling Gemini API", e);
+                    return "⚠️ Xin lỗi, đã có lỗi xảy ra khi xử lý tin nhắn. Vui lòng thử lại sau! 🙏";
+                }
+            }
+        }
+        return "⚠️ Xin lỗi, hệ thống AI đang quá tải. Vui lòng thử lại sau ít phút nhé! 🙏";
+    }
+
+    private boolean isRateLimitError(Throwable e) {
+        String message = e.getMessage();
+        if (message != null && (message.contains("429") || message.contains("RESOURCE_EXHAUSTED")
+                || message.contains("quota") || message.contains("rate limit"))) {
+            return true;
+        }
+        return e.getCause() != null && isRateLimitError(e.getCause());
     }
 
     // Method để lấy dữ liệu phim thực tế
